@@ -391,8 +391,8 @@ nav ul li .active {
       <ul>
         <li><a href="./index.html" >Home</a></li>
         <li><a href="./skills.html">Skills</a></li>
-        <li><a href="./projects.html">Projects</a></li>
-        <li><a href="./contact.html" class="active">Contact</a></li>
+        <li><a href="./projects.html" class="active">Projects</a></li>
+        <li><a href="./contact.html" >Contact</a></li>
       </ul>
 
     </nav>
@@ -544,6 +544,16 @@ nav ul li .active {
     </div>
 
   </section>
+   <script>
+
+    const menuIcon = document.getElementById("menu-icon");
+    const navMenu = document.getElementById("nav-menu");
+
+    menuIcon.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+
+  </script>
 
 </body>
 </html>
