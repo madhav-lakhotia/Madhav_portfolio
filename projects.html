@@ -35,70 +35,67 @@
     }
 
     /* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ecd5e3;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
 
-    .navbar{
-      position:fixed;
-      top:0;
-      width:100%;
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #7c3aed;
+}
 
-      padding:20px 10%;
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
 
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
+nav ul li a {
+  color: #475569;
+  font-weight: 500;
+  transition: 0.3s ease;
+  position: relative;
+}
 
-      background:rgba(255,255,255,0.7);
-      backdrop-filter:blur(12px);
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #a855f7;
+  transition: 0.3s ease;
+}
 
-      border-bottom:1px solid #ecd5e3;
+nav ul li a:hover::after {
+  width: 100%;
+}
 
-      z-index:1000;
+nav ul li a:hover,
+nav ul li .active {
+  color: #a855f7;
+}
 
-      box-shadow:0 5px 20px rgba(0,0,0,0.04);
-    }
+.menu-icon {
+  display: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #7c3aed;
+}
 
-    .logo{
-      font-size:28px;
-      font-weight:700;
-      color:#7c3aed;
-    }
-
-    nav ul{
-      display:flex;
-      gap:30px;
-      list-style:none;
-    }
-
-    nav ul li a{
-      color:#475569;
-      font-weight:500;
-      transition:0.3s ease;
-      position:relative;
-    }
-
-    nav ul li a::after{
-      content:"";
-      position:absolute;
-
-      left:0;
-      bottom:-5px;
-
-      width:0%;
-      height:2px;
-
-      background:#a855f7;
-
-      transition:0.3s ease;
-    }
-
-    nav ul li a:hover::after{
-      width:100%;
-    }
-
-    nav ul li a:hover,
-    nav ul li .active{
-      color:#a855f7;
-    }
 
     /* ================= PROJECT SECTION ================= */
 
@@ -310,26 +307,67 @@
 
     /* ================= MOBILE ================= */
 
-    @media(max-width:768px){
+    @media (max-width: 768px){
 
-      .projects{
-        padding:120px 6% 60px;
+      .menu-icon{
+        display: block;
       }
 
-      .projects h2{
-        font-size:38px;
+      nav{
+        position: absolute;
+        top: 80px;
+        right: 0;
+        width: 100%;
+
+        background: white;
+
+        display: none;
+
+        border-bottom: 1px solid #ecd5e3;
       }
 
-      .project-card{
-        padding:26px;
+      nav.active{
+        display: block;
       }
 
-      .project-card h3{
-        font-size:22px;
+      nav ul{
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
       }
 
-      .project-card p{
-        font-size:14px;
+      .hero{
+        flex-direction: column-reverse;
+        text-align: center;
+
+        padding: 140px 6% 80px;
+
+        gap: 40px;
+      }
+
+      .hero-content{
+        padding: 35px 25px;
+      }
+
+      .hero-content h1{
+        font-size: 42px;
+      }
+
+      .hero-content h2{
+        font-size: 22px;
+      }
+
+      .hero-content p{
+        font-size: 15px;
+      }
+
+      .hero-img img{
+        width: 240px;
+        height: 240px;
+      }
+
+      .social-icons{
+        justify-content: center;
       }
 
     }
@@ -344,15 +382,17 @@
 
   <header class="navbar">
 
-    <div class="logo">Madhav</div>
+    <div class="logo">Madhav Lakhotia</div>
 
-    <nav>
+    <i class='bx bx-menu menu-icon' id="menu-icon"></i>
+
+    <nav id="nav-menu">
 
       <ul>
-        <li><a href="./index.html">Home</a></li>
+        <li><a href="./index.html" >Home</a></li>
         <li><a href="./skills.html">Skills</a></li>
-        <li><a href="./projects.html" class="active">Projects</a></li>
-        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="./projects.html">Projects</a></li>
+        <li><a href="./contact.html" class="active">Contact</a></li>
       </ul>
 
     </nav>
