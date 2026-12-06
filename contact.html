@@ -33,72 +33,69 @@
       text-decoration:none;
       color:inherit;
     }
+    
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ecd5e3;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
 
-    /* ================= NAVBAR ================= */
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #7c3aed;
+}
 
-    .navbar{
-      position:fixed;
-      top:0;
-      width:100%;
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
 
-      padding:20px 10%;
+nav ul li a {
+  color: #475569;
+  font-weight: 500;
+  transition: 0.3s ease;
+  position: relative;
+}
 
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #a855f7;
+  transition: 0.3s ease;
+}
 
-      background:rgba(255,255,255,0.7);
-      backdrop-filter:blur(12px);
+nav ul li a:hover::after {
+  width: 100%;
+}
 
-      border-bottom:1px solid #ecd5e3;
+nav ul li a:hover,
+nav ul li .active {
+  color: #a855f7;
+}
 
-      z-index:1000;
+.menu-icon {
+  display: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #7c3aed;
+}
 
-      box-shadow:0 5px 20px rgba(0,0,0,0.04);
-    }
-
-    .logo{
-      font-size:28px;
-      font-weight:700;
-      color:#7c3aed;
-    }
-
-    nav ul{
-      display:flex;
-      gap:30px;
-      list-style:none;
-    }
-
-    nav ul li a{
-      color:#475569;
-      font-weight:500;
-      transition:0.3s ease;
-      position:relative;
-    }
-
-    nav ul li a::after{
-      content:"";
-      position:absolute;
-
-      left:0;
-      bottom:-5px;
-
-      width:0%;
-      height:2px;
-
-      background:#a855f7;
-
-      transition:0.3s ease;
-    }
-
-    nav ul li a:hover::after{
-      width:100%;
-    }
-
-    nav ul li a:hover,
-    nav ul li .active{
-      color:#a855f7;
-    }
 
     /* ================= CONTACT SECTION ================= */
 
