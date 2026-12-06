@@ -296,28 +296,69 @@ nav ul li .active {
 
     }
 
-    /* ================= MOBILE ================= */
+   /* ================= MOBILE ================= */
 
-    @media(max-width:768px){
+    @media (max-width: 768px){
 
-      .contact-section{
-        padding:120px 6% 60px;
+      .menu-icon{
+        display: block;
       }
 
-      .contact-container{
-        padding:40px 25px;
+      nav{
+        position: absolute;
+        top: 80px;
+        right: 0;
+        width: 100%;
+
+        background: white;
+
+        display: none;
+
+        border-bottom: 1px solid #ecd5e3;
       }
 
-      .contact-container h2{
-        font-size:38px;
-      }
-
-      .contact-container p{
-        font-size:15px;
+      nav.active{
+        display: block;
       }
 
       nav ul{
-        gap:18px;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      .hero{
+        flex-direction: column-reverse;
+        text-align: center;
+
+        padding: 140px 6% 80px;
+
+        gap: 40px;
+      }
+
+      .hero-content{
+        padding: 35px 25px;
+      }
+
+      .hero-content h1{
+        font-size: 42px;
+      }
+
+      .hero-content h2{
+        font-size: 22px;
+      }
+
+      .hero-content p{
+        font-size: 15px;
+      }
+
+      .hero-img img{
+        width: 240px;
+        height: 240px;
+      }
+
+      .social-icons{
+        justify-content: center;
       }
 
     }
