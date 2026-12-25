@@ -35,75 +35,72 @@
     }
 
     /* ================= NAVBAR ================= */
-.navbar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  padding: 20px 10%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid #ecd5e3;
-  z-index: 1000;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
-}
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ecd5e3;
+      z-index: 1000;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    }
 
-.logo {
-  font-size: 28px;
-  font-weight: 700;
-  color: #7c3aed;
-}
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7c3aed;
+    }
 
-nav ul {
-  display: flex;
-  list-style: none;
-  gap: 30px;
-}
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
 
-nav ul li a {
-  color: #475569;
-  font-weight: 500;
-  transition: 0.3s ease;
-  position: relative;
-}
+    nav ul li a {
+      color: #475569;
+      font-weight: 500;
+      transition: 0.3s ease;
+      position: relative;
+    }
 
-nav ul li a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -5px;
-  width: 0%;
-  height: 2px;
-  background: #a855f7;
-  transition: 0.3s ease;
-}
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #a855f7;
+      transition: 0.3s ease;
+    }
 
-nav ul li a:hover::after {
-  width: 100%;
-}
+    nav ul li a:hover::after {
+      width: 100%;
+    }
 
-nav ul li a:hover,
-nav ul li .active {
-  color: #a855f7;
-}
+    nav ul li a:hover,
+    nav ul li .active {
+      color: #a855f7;
+    }
 
-.menu-icon {
-  display: none;
-  font-size: 32px;
-  cursor: pointer;
-  color: #7c3aed;
-}
-
+    .menu-icon {
+      display: none;
+      font-size: 32px;
+      cursor: pointer;
+      color: #7c3aed;
+    }
 
     /* ================= PROJECT SECTION ================= */
 
     .projects{
       min-height:100vh;
-
       padding:140px 10% 80px;
-
       background:
       linear-gradient(
       135deg,
@@ -115,67 +112,45 @@ nav ul li .active {
 
     .projects h2{
       text-align:center;
-
       font-size:48px;
-
       color:#1e293b;
-
       margin-bottom:60px;
-
       animation:fadeDown 1s ease;
     }
 
     .projects-container{
       display:grid;
-
-      grid-template-columns:
-      repeat(auto-fit,minmax(300px,1fr));
-
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
       gap:28px;
+      align-items:stretch;
     }
 
     /* ================= PROJECT CARD ================= */
 
     .project-card{
       background:rgba(255,255,255,0.78);
-
       border-radius:26px;
-
       padding:32px;
-
       border:1px solid rgba(255,255,255,0.7);
-
-      box-shadow:
-      0 12px 30px rgba(0,0,0,0.06);
-
+      box-shadow:0 12px 30px rgba(0,0,0,0.06);
       transition:0.35s ease;
-
       display:flex;
       flex-direction:column;
       justify-content:space-between;
-
       position:relative;
-
       overflow:hidden;
-
       animation:fadeUp 1s ease;
     }
 
     .project-card::before{
       content:"";
-
       position:absolute;
-
       width:180px;
       height:180px;
-
       background:rgba(192,132,252,0.12);
-
       border-radius:50%;
-
       top:-60px;
       right:-60px;
-
       z-index:0;
     }
 
@@ -186,31 +161,47 @@ nav ul li .active {
 
     .project-card:hover{
       transform:translateY(-10px);
-
-      box-shadow:
-      0 20px 40px rgba(124,58,237,0.12);
+      box-shadow:0 20px 40px rgba(124,58,237,0.12);
     }
 
     .project-card h3{
-      font-size:25px;
-
+      font-size:23px;
       color:#7c3aed;
-
-      margin-bottom:18px;
-
+      margin-bottom:14px;
       line-height:1.3;
+      min-height:60px;
+      display:flex;
+      align-items:center;
     }
 
+    /* FIXED HEIGHT + SCROLLABLE DESCRIPTION */
     .project-card p{
-      font-size:15px;
-
-      line-height:1.9;
-
+      font-size:14.5px;
+      line-height:1.75;
       color:#475569;
+      margin-bottom:22px;
+      height:115px;
+      overflow-y:auto;
+      padding-right:8px;
+    }
 
-      margin-bottom:25px;
+    /* SLEEK CUSTOM SCROLLBAR */
+    .project-card p::-webkit-scrollbar{
+      width:5px;
+    }
 
-      flex-grow:1;
+    .project-card p::-webkit-scrollbar-track{
+      background:rgba(124,58,237,0.06);
+      border-radius:10px;
+    }
+
+    .project-card p::-webkit-scrollbar-thumb{
+      background:rgba(168,85,247,0.45);
+      border-radius:10px;
+    }
+
+    .project-card p::-webkit-scrollbar-thumb:hover{
+      background:#7c3aed;
     }
 
     /* ================= TAGS ================= */
@@ -218,91 +209,65 @@ nav ul li .active {
     .tags{
       display:flex;
       flex-wrap:wrap;
-
-      gap:10px;
-
-      margin-bottom:28px;
+      gap:8px;
+      margin-bottom:24px;
+      min-height:78px;
+      align-content:flex-start;
     }
 
     .tags span{
       background:#ffffff;
-
       color:#7c3aed;
-
-      padding:9px 16px;
-
+      padding:7px 14px;
       border-radius:30px;
-
-      font-size:13px;
+      font-size:12.5px;
       font-weight:500;
-
       border:1px solid #f1e8ff;
-
-      box-shadow:
-      0 4px 12px rgba(0,0,0,0.04);
+      box-shadow:0 4px 12px rgba(0,0,0,0.04);
     }
 
     /* ================= BUTTON ================= */
 
     .project-card a{
       align-self:flex-start;
-
-      background:
-      linear-gradient(
-      135deg,
-      #c084fc,
-      #a855f7
-      );
-
+      margin-top:auto;
+      background:linear-gradient(135deg,#c084fc,#a855f7);
       color:white;
-
-      padding:13px 26px;
-
+      padding:12px 24px;
       border-radius:14px;
-
       font-weight:600;
-
+      font-size:14px;
       transition:0.3s ease;
-
-      box-shadow:
-      0 10px 25px rgba(168,85,247,0.18);
+      box-shadow:0 10px 25px rgba(168,85,247,0.18);
     }
 
     .project-card a:hover{
       transform:translateY(-4px);
-
-      box-shadow:
-      0 15px 30px rgba(168,85,247,0.25);
+      box-shadow:0 15px 30px rgba(168,85,247,0.25);
     }
 
     /* ================= ANIMATIONS ================= */
 
     @keyframes fadeUp{
-
       from{
         opacity:0;
         transform:translateY(40px);
       }
-
       to{
         opacity:1;
         transform:translateY(0);
       }
-
     }
 
     @keyframes fadeDown{
-
       from{
         opacity:0;
         transform:translateY(-30px);
       }
-
       to{
         opacity:1;
         transform:translateY(0);
       }
-
     }
 
     /* ================= MOBILE ================= */
@@ -318,11 +283,8 @@ nav ul li .active {
         top: 80px;
         right: 0;
         width: 100%;
-
         background: white;
-
         display: none;
-
         border-bottom: 1px solid #ecd5e3;
       }
 
@@ -336,38 +298,12 @@ nav ul li .active {
         padding: 20px 0;
       }
 
-      .hero{
-        flex-direction: column-reverse;
-        text-align: center;
-
-        padding: 140px 6% 80px;
-
-        gap: 40px;
+      .project-card h3{
+        min-height:auto;
       }
 
-      .hero-content{
-        padding: 35px 25px;
-      }
-
-      .hero-content h1{
-        font-size: 42px;
-      }
-
-      .hero-content h2{
-        font-size: 22px;
-      }
-
-      .hero-content p{
-        font-size: 15px;
-      }
-
-      .hero-img img{
-        width: 240px;
-        height: 240px;
-      }
-
-      .social-icons{
-        justify-content: center;
+      .tags{
+        min-height:auto;
       }
 
     }
@@ -389,10 +325,10 @@ nav ul li .active {
     <nav id="nav-menu">
 
       <ul>
-        <li><a href="./index.html" >Home</a></li>
+        <li><a href="./index.html">Home</a></li>
         <li><a href="./skills.html">Skills</a></li>
         <li><a href="./projects.html" class="active">Projects</a></li>
-        <li><a href="./contact.html" >Contact</a></li>
+        <li><a href="./contact.html">Contact</a></li>
       </ul>
 
     </nav>
@@ -408,7 +344,6 @@ nav ul li .active {
     <div class="projects-container">
 
       <!-- PROJECT 1 -->
-
       <div class="project-card">
 
         <h3>Women Safety App</h3>
@@ -430,7 +365,8 @@ nav ul li .active {
 
       </div>
 
-            <div class="project-card">
+      <!-- PROJECT 2 -->
+      <div class="project-card">
 
         <h3>Customer Churn Prediction & Analytics Dashboard</h3>
 
@@ -452,9 +388,7 @@ nav ul li .active {
 
       </div>
 
-      
-      <!-- PROJECT 2 -->
-
+      <!-- PROJECT 3 -->
       <div class="project-card">
 
         <h3>Crime Rate Predictor</h3>
@@ -475,8 +409,7 @@ nav ul li .active {
 
       </div>
 
-      <!-- PROJECT 3 -->
-
+      <!-- PROJECT 4 -->
       <div class="project-card">
 
         <h3>Kisan Sahayak</h3>
@@ -497,8 +430,7 @@ nav ul li .active {
 
       </div>
 
-      <!-- PROJECT 4 -->
-
+      <!-- PROJECT 5 -->
       <div class="project-card">
 
         <h3>ARIS</h3>
@@ -513,70 +445,3 @@ nav ul li .active {
           <span>Power BI</span>
         </div>
 
-        <a href="https://github.com/madhav-lakhotia/Aadhaar-Risk-Intelligence-System-ARIS" target="_blank">
-          View Project
-        </a>
-
-      </div>
-
-      <!-- PROJECT 5 -->
-
-      <div class="project-card">
-
-        <h3>Event Info Webpage</h3>
-
-        <p>
-          A responsive event website displaying schedules, venue details, and participation information with a clean user interface.
-        </p>
-
-        <div class="tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-
-        <a href="https://eventpage-eight.vercel.app/" target="_blank">
-          View Project
-        </a>
-
-      </div>
-<!-- Project -6 -->
-      
-      <div class="project-card">
-
-    <h3>MindMate - AI Mental Wellness System</h3>
-
-    <p>
-      An AI-powered mental wellness platform that analyzes student lifestyle, academic, and behavioral factors to predict Stress, Anxiety, Depression, Burnout, Sleep Disorder, and overall Wellness levels.
-    </p>
-
-    <div class="tags">
-      <span>Python</span>
-      <span>FastAPI</span>
-      <span>Machine Learning</span>
-      <span>XGBoost</span>
-      <span>HTML/CSS/JS</span>
-    </div>
-
-    <a href="https://github.com/madhav-lakhotia/MindMate.git" target="_blank">
-      View Project
-    </a>
-
-</div>
-
-    </div>
-
-  </section>
-   <script>
-
-    const menuIcon = document.getElementById("menu-icon");
-    const navMenu = document.getElementById("nav-menu");
-
-    menuIcon.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
-    });
-
-  </script>
-
-</body>
-</html>
